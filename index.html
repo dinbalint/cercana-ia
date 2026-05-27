@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CERCANA.IA — Sistemas que hacen trabajar a tu negocio</title>
+<title>CERCANA.IA — Diagnóstico, Ordenamiento y Automatización de Procesos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
@@ -21,7 +21,6 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -33,15 +32,11 @@
     overflow-x: hidden;
   }
 
-  /* NOISE TEXTURE */
   body::before {
     content: '';
-    position: fixed;
-    inset: 0;
+    position: fixed; inset: 0;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1000;
-    opacity: 0.4;
+    pointer-events: none; z-index: 1000; opacity: 0.4;
   }
 
   h1, h2, h3, h4 {
@@ -53,77 +48,49 @@
 
   /* ─── NAV ─── */
   nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 20px 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100; padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
     background: rgba(13,15,14,0.85);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
   }
 
   .logo {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 1.3rem;
-    letter-spacing: -0.01em;
-    color: var(--white);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.3rem; letter-spacing: -0.01em;
+    color: var(--white); text-decoration: none;
   }
+  .logo span { color: var(--accent); }
 
-  .logo span {
-    color: var(--accent);
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 36px;
-    list-style: none;
-  }
-
+  .nav-links { display: flex; gap: 32px; list-style: none; }
   .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 400;
-    letter-spacing: 0.02em;
-    transition: color 0.2s;
+    color: var(--muted); text-decoration: none;
+    font-size: 0.88rem; font-weight: 400;
+    letter-spacing: 0.02em; transition: color 0.2s;
   }
-
   .nav-links a:hover { color: var(--text); }
 
   .nav-cta {
-    background: var(--accent);
+    background: var(--accent) !important;
     color: #0d0f0e !important;
-    padding: 10px 22px;
-    border-radius: 100px;
-    font-weight: 500 !important;
-    font-size: 0.88rem !important;
+    padding: 10px 22px; border-radius: 100px;
+    font-weight: 500 !important; font-size: 0.88rem !important;
     transition: opacity 0.2s !important;
   }
-
-  .nav-cta:hover { opacity: 0.85; color: #0d0f0e !important; }
+  .nav-cta:hover { opacity: 0.85; }
 
   /* ─── HERO ─── */
   .hero {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    display: flex; flex-direction: column;
     justify-content: flex-end;
     padding: 0 48px 80px;
-    position: relative;
-    overflow: hidden;
+    position: relative; overflow: hidden;
   }
 
   .hero-bg {
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background:
       radial-gradient(ellipse 60% 50% at 70% 40%, rgba(184,245,90,0.08) 0%, transparent 60%),
       radial-gradient(ellipse 40% 60% at 10% 80%, rgba(90,255,194,0.06) 0%, transparent 50%),
@@ -131,31 +98,18 @@
   }
 
   .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(184,245,90,0.1);
-    border: 1px solid rgba(184,245,90,0.25);
-    color: var(--accent);
-    padding: 8px 16px;
-    border-radius: 100px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 32px;
-    width: fit-content;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(184,245,90,0.1); border: 1px solid rgba(184,245,90,0.25);
+    color: var(--accent); padding: 8px 16px; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 32px; width: fit-content;
     animation: fadeUp 0.8s ease both;
   }
-
   .hero-badge::before {
-    content: '';
-    width: 6px; height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
     animation: pulse 2s infinite;
   }
-
   @keyframes pulse {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.4; transform: scale(0.8); }
@@ -163,95 +117,53 @@
 
   .hero h1 {
     font-size: clamp(3.5rem, 8vw, 7.5rem);
-    color: var(--white);
-    margin-bottom: 8px;
-    animation: fadeUp 0.8s ease 0.1s both;
-    max-width: 14ch;
+    color: var(--white); margin-bottom: 8px;
+    animation: fadeUp 0.8s ease 0.1s both; max-width: 16ch;
   }
-
-  .hero h1 .highlight {
-    color: var(--accent);
-    position: relative;
-  }
+  .hero h1 .highlight { color: var(--accent); }
 
   .hero-sub {
     font-size: clamp(1.1rem, 2vw, 1.4rem);
-    color: var(--muted);
-    max-width: 55ch;
-    margin-bottom: 48px;
-    font-weight: 300;
-    animation: fadeUp 0.8s ease 0.2s both;
-    line-height: 1.5;
+    color: var(--muted); max-width: 55ch;
+    margin-bottom: 48px; font-weight: 300;
+    animation: fadeUp 0.8s ease 0.2s both; line-height: 1.5;
   }
-
-  .hero-sub strong {
-    color: var(--text);
-    font-weight: 500;
-  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
 
   .hero-actions {
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    flex-wrap: wrap;
-    animation: fadeUp 0.8s ease 0.3s both;
+    display: flex; gap: 16px; align-items: center;
+    flex-wrap: wrap; animation: fadeUp 0.8s ease 0.3s both;
   }
 
   .btn-primary {
-    background: var(--accent);
-    color: #0d0f0e;
-    padding: 16px 32px;
-    border-radius: 100px;
-    font-family: 'Syne', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s;
+    background: var(--accent); color: #0d0f0e;
+    padding: 16px 32px; border-radius: 100px;
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
     box-shadow: 0 0 40px rgba(184,245,90,0.25);
   }
-
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 40px rgba(184,245,90,0.4);
-  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(184,245,90,0.4); }
 
   .btn-ghost {
-    color: var(--text);
-    padding: 16px 32px;
-    border-radius: 100px;
-    border: 1px solid var(--border);
-    font-size: 1rem;
-    text-decoration: none;
+    color: var(--text); padding: 16px 32px;
+    border-radius: 100px; border: 1px solid var(--border);
+    font-size: 1rem; text-decoration: none;
     transition: border-color 0.2s, background 0.2s;
   }
-
-  .btn-ghost:hover {
-    border-color: var(--muted);
-    background: rgba(255,255,255,0.03);
-  }
+  .btn-ghost:hover { border-color: var(--muted); background: rgba(255,255,255,0.03); }
 
   .hero-scroll {
-    position: absolute;
-    bottom: 40px;
-    right: 48px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    position: absolute; bottom: 40px; right: 48px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--muted); font-size: 0.75rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
     animation: fadeUp 1s ease 0.6s both;
   }
-
   .scroll-line {
-    width: 1px;
-    height: 48px;
+    width: 1px; height: 48px;
     background: linear-gradient(to bottom, var(--muted), transparent);
     animation: scrollLine 1.5s ease-in-out infinite;
   }
-
   @keyframes scrollLine {
     0% { transform: scaleY(0); transform-origin: top; }
     50% { transform: scaleY(1); transform-origin: top; }
@@ -266,666 +178,303 @@
     border-bottom: 1px solid var(--border);
     background: var(--surface);
   }
-
   .problem-strip p {
     font-family: 'Syne', sans-serif;
     font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-    font-weight: 600;
-    color: var(--muted);
-    max-width: 90ch;
-    line-height: 1.4;
+    font-weight: 600; color: var(--muted);
+    max-width: 90ch; line-height: 1.4;
   }
-
-  .problem-strip p strong {
-    color: var(--white);
-  }
-
-  .problem-strip p em {
-    color: var(--accent);
-    font-style: normal;
-  }
+  .problem-strip p strong { color: var(--white); }
+  .problem-strip p em { color: var(--accent); font-style: normal; }
 
   /* ─── SECTIONS ─── */
-  section {
-    padding: 120px 48px;
-  }
+  section { padding: 120px 48px; }
 
   .section-label {
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
   }
-
   .section-label::before {
-    content: '';
-    display: block;
-    width: 24px;
-    height: 1px;
-    background: var(--accent);
+    content: ''; display: block; width: 24px; height: 1px; background: var(--accent);
   }
 
-  .section-title {
-    font-size: clamp(2.2rem, 4vw, 3.8rem);
-    color: var(--white);
-    margin-bottom: 20px;
-  }
-
-  .section-desc {
-    font-size: 1.1rem;
-    color: var(--muted);
-    max-width: 55ch;
-    line-height: 1.7;
-  }
+  .section-title { font-size: clamp(2.2rem, 4vw, 3.8rem); color: var(--white); margin-bottom: 20px; }
+  .section-desc { font-size: 1.1rem; color: var(--muted); max-width: 55ch; line-height: 1.7; }
 
   /* ─── PROBLEMS ─── */
   .problems-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--border);
-    margin-top: 72px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: var(--border); margin-top: 72px;
   }
-
   .problem-item {
-    background: var(--bg);
-    padding: 40px;
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
+    background: var(--bg); padding: 40px;
+    display: flex; gap: 20px; align-items: flex-start;
   }
-
-  .problem-icon {
-    font-size: 1.8rem;
-    flex-shrink: 0;
-    margin-top: 4px;
-  }
-
-  .problem-item h4 {
-    font-size: 1.1rem;
-    color: var(--white);
-    margin-bottom: 8px;
-    font-weight: 700;
-  }
-
-  .problem-item p {
-    font-size: 0.95rem;
-    color: var(--muted);
-    line-height: 1.6;
-  }
+  .problem-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 4px; }
+  .problem-item h4 { font-size: 1.1rem; color: var(--white); margin-bottom: 8px; font-weight: 700; }
+  .problem-item p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
 
   /* ─── SERVICES ─── */
-  #servicios {
-    background: var(--surface);
-  }
+  #servicios { background: var(--surface); }
 
   .services-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-    margin-bottom: 80px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start; margin-bottom: 80px;
   }
+  .services-intro { font-size: 1.05rem; color: var(--muted); line-height: 1.8; }
 
-  .services-intro {
-    font-size: 1.05rem;
-    color: var(--muted);
-    line-height: 1.8;
-  }
-
-  .service-category {
-    margin-bottom: 64px;
-  }
+  .service-category { margin-bottom: 64px; }
 
   .category-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 16px;
-    margin-bottom: 32px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); border-bottom: 1px solid var(--border);
+    padding-bottom: 16px; margin-bottom: 32px;
+    display: flex; align-items: center; gap: 12px;
   }
+  .category-label .cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-  .category-label .cat-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .services-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
-  }
+  .services-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
 
   .service-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px;
-    transition: border-color 0.3s, transform 0.3s;
-    cursor: default;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px;
+    transition: border-color 0.3s, transform 0.3s; cursor: default;
   }
-
-  .service-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-4px);
-  }
+  .service-card:hover { border-color: var(--accent); transform: translateY(-4px); }
 
   .service-num {
-    font-family: 'Syne', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    margin-bottom: 16px;
+    font-family: 'Syne', sans-serif; font-size: 0.75rem;
+    font-weight: 700; letter-spacing: 0.1em;
+    color: var(--muted); margin-bottom: 16px;
   }
+  .service-card h3 { font-size: 1.15rem; color: var(--white); margin-bottom: 12px; line-height: 1.2; }
+  .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
 
-  .service-card h3 {
-    font-size: 1.15rem;
-    color: var(--white);
-    margin-bottom: 12px;
-    line-height: 1.2;
-  }
-
-  .service-card p {
-    font-size: 0.9rem;
-    color: var(--muted);
-    line-height: 1.65;
-    margin-bottom: 20px;
-  }
-
-  .service-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag {
-    font-size: 0.72rem;
-    font-weight: 500;
-    padding: 4px 10px;
-    border-radius: 100px;
-    background: rgba(255,255,255,0.05);
-    color: var(--muted);
-    letter-spacing: 0.03em;
+    font-size: 0.72rem; font-weight: 500; padding: 4px 10px;
+    border-radius: 100px; background: rgba(255,255,255,0.05);
+    color: var(--muted); letter-spacing: 0.03em;
   }
+
+  /* ─── MODELO 4 NIVELES ─── */
+  #niveles { background: var(--bg); }
+
+  .niveles-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; background: var(--border);
+    margin-top: 72px; border-radius: 4px; overflow: hidden;
+  }
+
+  .nivel-card {
+    background: var(--surface); padding: 48px 40px;
+    position: relative; transition: background 0.3s;
+  }
+  .nivel-card:hover { background: var(--card); }
+
+  .nivel-number {
+    font-family: 'Syne', sans-serif; font-size: 5rem;
+    font-weight: 800; color: rgba(184,245,90,0.08);
+    line-height: 1; margin-bottom: 8px; display: block;
+  }
+
+  .nivel-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 4px 12px;
+    border-radius: 100px; margin-bottom: 16px;
+  }
+
+  .nivel-card:nth-child(1) .nivel-tag { background: rgba(184,245,90,0.1); color: var(--accent); }
+  .nivel-card:nth-child(2) .nivel-tag { background: rgba(90,255,194,0.1); color: var(--accent2); }
+  .nivel-card:nth-child(3) .nivel-tag { background: rgba(255,140,90,0.1); color: var(--accent3); }
+  .nivel-card:nth-child(4) .nivel-tag { background: rgba(184,245,90,0.06); color: var(--muted); }
+
+  .nivel-card h3 { font-size: 1.4rem; color: var(--white); margin-bottom: 12px; }
+  .nivel-card .nivel-sub { font-size: 0.88rem; color: var(--muted); font-style: italic; margin-bottom: 24px; }
+
+  .nivel-items { display: flex; flex-direction: column; gap: 10px; }
+  .nivel-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 0.9rem; color: var(--text); line-height: 1.5;
+  }
+  .nivel-item::before {
+    content: '→'; color: var(--accent); font-weight: 700;
+    flex-shrink: 0; margin-top: 1px; font-size: 0.85rem;
+  }
+
+  .nivel-footer {
+    margin-top: 28px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .nivel-footer-item {
+    font-size: 0.82rem; color: var(--muted);
+    display: flex; gap: 6px; margin-bottom: 6px; line-height: 1.4;
+  }
+  .nivel-footer-item strong { color: var(--text); font-weight: 500; }
 
   /* ─── VALUE PROP ─── */
-  .value-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-    margin-top: 72px;
-  }
+  .value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 72px; }
 
   .value-quote {
     font-family: 'Syne', sans-serif;
     font-size: clamp(1.5rem, 3vw, 2.2rem);
-    font-weight: 700;
-    color: var(--white);
-    line-height: 1.25;
-    border-left: 3px solid var(--accent);
-    padding-left: 28px;
+    font-weight: 700; color: var(--white); line-height: 1.25;
+    border-left: 3px solid var(--accent); padding-left: 28px;
   }
 
-  .differentials {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .diff-item {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-
+  .differentials { display: flex; flex-direction: column; gap: 20px; }
+  .diff-item { display: flex; gap: 16px; align-items: flex-start; }
   .diff-icon {
-    width: 36px;
-    height: 36px;
-    background: rgba(184,245,90,0.1);
-    border: 1px solid rgba(184,245,90,0.2);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    flex-shrink: 0;
-    margin-top: 2px;
+    width: 36px; height: 36px;
+    background: rgba(184,245,90,0.1); border: 1px solid rgba(184,245,90,0.2);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0; margin-top: 2px;
   }
-
-  .diff-item h4 {
-    font-size: 1rem;
-    color: var(--white);
-    margin-bottom: 4px;
-  }
-
-  .diff-item p {
-    font-size: 0.9rem;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  /* ─── HOW IT WORKS ─── */
-  #proceso {
-    background: var(--bg);
-  }
-
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    background: var(--border);
-    margin-top: 72px;
-  }
-
-  .step {
-    background: var(--surface);
-    padding: 48px 40px;
-    position: relative;
-  }
-
-  .step-number {
-    font-family: 'Syne', sans-serif;
-    font-size: 4rem;
-    font-weight: 800;
-    color: rgba(184,245,90,0.12);
-    line-height: 1;
-    margin-bottom: 24px;
-  }
-
-  .step h3 {
-    font-size: 1.3rem;
-    color: var(--white);
-    margin-bottom: 12px;
-  }
-
-  .step p {
-    font-size: 0.95rem;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  .step-detail {
-    margin-top: 16px;
-    font-size: 0.82rem;
-    color: var(--accent);
-    font-weight: 500;
-  }
+  .diff-item h4 { font-size: 1rem; color: var(--white); margin-bottom: 4px; }
+  .diff-item p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 
   /* ─── STACK ─── */
-  .stack-section {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-  }
-
-  .stack-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 48px;
-  }
-
+  .stack-section { background: var(--surface); border-top: 1px solid var(--border); }
+  .stack-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
   .stack-item {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 24px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.95rem;
-    color: var(--text);
-    font-weight: 400;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 24px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.95rem; color: var(--text); font-weight: 400;
     transition: border-color 0.2s;
   }
-
-  .stack-item:hover {
-    border-color: var(--muted);
-  }
-
-  .stack-icon {
-    font-size: 1.2rem;
-  }
+  .stack-item:hover { border-color: var(--muted); }
+  .stack-icon { font-size: 1.2rem; }
 
   /* ─── PRICING ─── */
-  #precios {
-    background: var(--bg);
-  }
+  #precios { background: var(--bg); }
 
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 72px;
-  }
+  .pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 72px; }
 
   .price-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 40px 32px;
-    position: relative;
-    transition: border-color 0.3s;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 32px 28px;
+    position: relative; transition: border-color 0.3s;
   }
-
-  .price-card.featured {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-
-  .price-card:not(.featured):hover {
-    border-color: var(--muted);
-  }
+  .price-card.featured { background: var(--accent); border-color: var(--accent); }
+  .price-card:not(.featured):hover { border-color: var(--muted); }
 
   .price-badge {
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--accent3);
-    color: #fff;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 5px 14px;
-    border-radius: 100px;
-    white-space: nowrap;
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--accent3); color: #fff;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 5px 14px;
+    border-radius: 100px; white-space: nowrap;
   }
 
-  .price-card h3 {
-    font-size: 1.2rem;
-    margin-bottom: 8px;
-    color: var(--white);
+  .price-nivel {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
   }
+  .price-card.featured .price-nivel { color: rgba(13,15,14,0.5); }
 
+  .price-card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--white); }
   .price-card.featured h3 { color: #0d0f0e; }
 
-  .price-desc {
-    font-size: 0.9rem;
-    color: var(--muted);
-    margin-bottom: 32px;
-    line-height: 1.5;
-  }
-
+  .price-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 24px; line-height: 1.5; }
   .price-card.featured .price-desc { color: rgba(13,15,14,0.6); }
 
-  .price-amount {
-    font-family: 'Syne', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 24px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
+  .price-amount { font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 20px; letter-spacing: 0.05em; text-transform: uppercase; }
   .price-card.featured .price-amount { color: rgba(13,15,14,0.6); }
 
-  .price-features {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 36px;
-  }
-
-  .price-features li {
-    display: flex;
-    gap: 10px;
-    font-size: 0.9rem;
-    color: var(--text);
-    align-items: flex-start;
-    line-height: 1.4;
-  }
-
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .price-features li { display: flex; gap: 10px; font-size: 0.88rem; color: var(--text); align-items: flex-start; line-height: 1.4; }
   .price-card.featured .price-features li { color: rgba(13,15,14,0.85); }
-
-  .price-features li::before {
-    content: '✓';
-    color: var(--accent);
-    font-weight: 700;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-
+  .price-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
   .price-card.featured .price-features li::before { color: #0d0f0e; }
 
   .price-cta {
-    display: block;
-    text-align: center;
-    padding: 14px;
-    border-radius: 100px;
-    font-family: 'Syne', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.2s;
+    display: block; text-align: center; padding: 13px;
+    border-radius: 100px; font-family: 'Syne', sans-serif;
+    font-size: 0.9rem; font-weight: 700; text-decoration: none; transition: all 0.2s;
   }
-
   .price-card:not(.featured) .price-cta {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid var(--border);
-    color: var(--text);
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text);
   }
-
-  .price-card:not(.featured) .price-cta:hover {
-    background: rgba(255,255,255,0.1);
-  }
-
-  .price-card.featured .price-cta {
-    background: #0d0f0e;
-    color: var(--accent);
-  }
-
-  .price-card.featured .price-cta:hover {
-    opacity: 0.9;
-  }
+  .price-card:not(.featured) .price-cta:hover { background: rgba(255,255,255,0.1); }
+  .price-card.featured .price-cta { background: #0d0f0e; color: var(--accent); }
+  .price-card.featured .price-cta:hover { opacity: 0.9; }
 
   /* ─── ABOUT ─── */
-  #nosotros {
-    background: var(--surface);
-  }
+  #nosotros { background: var(--surface); }
 
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 100px;
-    align-items: center;
-    margin-top: 72px;
-  }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; margin-top: 72px; }
+  .about-text h2 { font-size: clamp(2rem, 3.5vw, 3rem); color: var(--white); margin-bottom: 24px; }
+  .about-text p { font-size: 1.05rem; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
 
-  .about-text h2 {
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    color: var(--white);
-    margin-bottom: 24px;
-  }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .stat-box { background: var(--card); padding: 36px 32px; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800; color: var(--white); line-height: 1; margin-bottom: 8px; }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.88rem; color: var(--muted); line-height: 1.4; }
 
-  .about-text p {
-    font-size: 1.05rem;
-    color: var(--muted);
-    line-height: 1.8;
-    margin-bottom: 16px;
+  /* ─── PARA VOS BANNER ─── */
+  .para-vos-banner {
+    background: var(--surface); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 72px 48px; text-align: center;
   }
-
-  .about-text p strong {
-    color: var(--text);
-    font-weight: 500;
+  .para-vos-banner h3 {
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    color: var(--white); margin-bottom: 12px;
   }
-
-  .about-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
+  .para-vos-banner p { font-size: 1rem; color: var(--muted); margin-bottom: 28px; max-width: 48ch; margin-left: auto; margin-right: auto; line-height: 1.6; }
+  .btn-accent-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--accent); color: var(--accent);
+    padding: 14px 28px; border-radius: 100px;
+    font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700;
+    text-decoration: none; transition: background 0.2s;
   }
-
-  .stat-box {
-    background: var(--card);
-    padding: 36px 32px;
-  }
-
-  .stat-num {
-    font-family: 'Syne', sans-serif;
-    font-size: 2.8rem;
-    font-weight: 800;
-    color: var(--white);
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-
-  .stat-num span {
-    color: var(--accent);
-  }
-
-  .stat-label {
-    font-size: 0.88rem;
-    color: var(--muted);
-    line-height: 1.4;
-  }
+  .btn-accent-outline:hover { background: rgba(184,245,90,0.08); }
 
   /* ─── CTA ─── */
   .cta-section {
-    background: var(--bg);
-    padding: 120px 48px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+    background: var(--bg); padding: 120px 48px;
+    text-align: center; position: relative; overflow: hidden;
   }
-
   .cta-glow {
-    position: absolute;
-    top: 50%;
-    left: 50%;
+    position: absolute; top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    width: 600px;
-    height: 300px;
+    width: 600px; height: 300px;
     background: radial-gradient(ellipse, rgba(184,245,90,0.12) 0%, transparent 70%);
     pointer-events: none;
   }
-
-  .cta-section h2 {
-    font-size: clamp(2.5rem, 5vw, 5rem);
-    color: var(--white);
-    margin-bottom: 24px;
-    position: relative;
-  }
-
+  .cta-section h2 { font-size: clamp(2.5rem, 5vw, 5rem); color: var(--white); margin-bottom: 24px; position: relative; }
   .cta-section h2 .accent { color: var(--accent); }
-
-  .cta-section p {
-    font-size: 1.1rem;
-    color: var(--muted);
-    max-width: 50ch;
-    margin: 0 auto 48px;
-    line-height: 1.7;
-  }
-
-  .cta-actions {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    flex-wrap: wrap;
-    position: relative;
-  }
+  .cta-section p { font-size: 1.1rem; color: var(--muted); max-width: 50ch; margin: 0 auto 48px; line-height: 1.7; }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
 
   .btn-wa {
-    background: #25D366;
-    color: #fff;
-    padding: 16px 32px;
-    border-radius: 100px;
-    font-family: 'Syne', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    background: #25D366; color: #fff;
+    padding: 16px 32px; border-radius: 100px;
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
     transition: transform 0.2s, box-shadow 0.2s;
     box-shadow: 0 0 30px rgba(37,211,102,0.25);
   }
-
-  .btn-wa:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(37,211,102,0.4);
-  }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.4); }
 
   /* ─── FOOTER ─── */
-  footer {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    padding: 64px 48px 40px;
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 64px;
-    margin-bottom: 48px;
-  }
-
-  .footer-brand p {
-    font-size: 0.92rem;
-    color: var(--muted);
-    line-height: 1.7;
-    margin-top: 16px;
-    max-width: 38ch;
-  }
-
-  .footer-col h4 {
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-
-  .footer-col ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .footer-col a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.92rem;
-    transition: color 0.2s;
-  }
-
+  footer { background: var(--surface); border-top: 1px solid var(--border); padding: 64px 48px 40px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 64px; margin-bottom: 48px; }
+  .footer-brand p { font-size: 0.92rem; color: var(--muted); line-height: 1.7; margin-top: 16px; max-width: 38ch; }
+  .footer-col h4 { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { color: var(--muted); text-decoration: none; font-size: 0.92rem; transition: color 0.2s; }
   .footer-col a:hover { color: var(--text); }
-
-  .footer-bottom {
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer-bottom p {
-    font-size: 0.82rem;
-    color: var(--muted);
-  }
-
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 0.82rem; color: var(--muted); }
   .footer-bottom .accent { color: var(--accent); }
 
   /* ─── ANIMATIONS ─── */
@@ -933,17 +482,8 @@
     from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: translateY(0); }
   }
-
-  .fade-up {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
 
   /* ─── RESPONSIVE ─── */
   @media (max-width: 900px) {
@@ -954,12 +494,13 @@
     .problem-strip { padding: 48px 24px; }
     .problems-grid { grid-template-columns: 1fr; }
     .services-header { grid-template-columns: 1fr; gap: 24px; }
-    .steps { grid-template-columns: 1fr; }
+    .niveles-grid { grid-template-columns: 1fr; }
     .pricing-grid { grid-template-columns: 1fr; }
     .about-grid { grid-template-columns: 1fr; gap: 48px; }
     .value-grid { grid-template-columns: 1fr; gap: 48px; }
     .footer-grid { grid-template-columns: 1fr; gap: 32px; }
     .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .para-vos-banner { padding: 48px 24px; }
   }
 </style>
 </head>
@@ -971,8 +512,9 @@
   <ul class="nav-links">
     <li><a href="#problemas">El problema</a></li>
     <li><a href="#servicios">Servicios</a></li>
-    <li><a href="#proceso">Cómo trabajamos</a></li>
+    <li><a href="#niveles">Cómo trabajamos</a></li>
     <li><a href="#precios">Tarifas</a></li>
+    <li><a href="para-vos.html">¿Es para vos?</a></li>
     <li><a href="#contacto" class="nav-cta">Hablemos →</a></li>
   </ul>
 </nav>
@@ -980,14 +522,15 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg"></div>
-  <div class="hero-badge">CABA y GBA · Comercios y distribuidoras</div>
-  <h1>Tu negocio funcionando <span class="highlight">solo.</span></h1>
+  <div class="hero-badge">CABA y GBA · Comercios y PyMEs</div>
+  <h1>Primero ordenamos. <span class="highlight">Después automatizamos.</span></h1>
   <p class="hero-sub">
-    Sin software complicado. Sin suscripciones en dólares.
+    Relevamos cómo funciona tu empresa hoy, <strong>ordenamos tus procesos</strong> y recién ahí los automatizamos con Inteligencia Artificial.<br>
+    Sin tecnología sobre el caos. Sin suscripciones en dólares innecesarias.
   </p>
   <div class="hero-actions">
-    <a href="#contacto" class="btn-primary">Quiero un diagnóstico gratuito</a>
-    <a href="#servicios" class="btn-ghost">Ver servicios →</a>
+    <a href="#contacto" class="btn-primary">Quiero un diagnóstico</a>
+    <a href="#niveles" class="btn-ghost">Ver cómo trabajamos →</a>
   </div>
   <div class="hero-scroll">
     <div class="scroll-line"></div>
@@ -998,59 +541,59 @@
 <!-- PROBLEM STRIP -->
 <div class="problem-strip">
   <p>
-    Si tu día empieza chequeando planillas, contestando pedidos por WhatsApp y rezando para que no haya errores—
-    <em>ya es momento de cambiar cómo funciona tu operación.</em>
-    <strong>No con magia. Con IA</strong>
+    La mayoría de las empresas no tienen un problema de tecnología. Tienen un problema de procesos.
+    <em>Automatizar el caos solo hace el caos más rápido.</em>
+    <strong>Por eso empezamos por entender tu negocio y despues ordenarlo.</strong>
   </p>
 </div>
 
 <!-- PROBLEMS -->
 <section id="problemas">
-  <div class="section-label">El caos que frenamos</div>
-  <h2 class="section-title">¿Te suena familiar?</h2>
-  <p class="section-desc">Trabajamos con comercios de 3 a 99 personas que enfrentan los mismos problemas operativos todos los días.</p>
+  <div class="section-label">Dónde se traba la operación</div>
+  <h2 class="section-title">Los problemas que encontramos siempre</h2>
+  <p class="section-desc">Trabajamos con comercios y PyMEs de 3 a 99 personas. Siempre encontramos las mismas fricciones.</p>
 
   <div class="problems-grid fade-up">
     <div class="problem-item">
-      <div class="problem-icon">📱</div>
+      <div class="problem-icon">🧠</div>
       <div>
-        <h4>Pedidos en el caos de WhatsApp</h4>
-        <p>Los pedidos llegan por chat, se pierden entre mensajes y alguien los tiene que pasar a mano. Errores garantizados.</p>
+        <h4>El conocimiento vive en la cabeza de una sola persona</h4>
+        <p>Los procesos no están documentados. Si alguien falta o el negocio escala, todo se frena porque nadie sabe cómo se hace.</p>
       </div>
     </div>
     <div class="problem-item">
-      <div class="problem-icon">📦</div>
+      <div class="problem-icon">📱</div>
       <div>
-        <h4>Stock que nunca coincide</h4>
-        <p>El sistema dice que hay 50 unidades, el depósito dice que hay 12. Tu equipo pierde horas reconciliando planillas.</p>
+        <h4>Los pedidos entran pero no fluyen</h4>
+        <p>Llegan por WhatsApp, se pierden entre mensajes y alguien los tiene que pasar a mano. El flujo se corta antes de empezar.</p>
       </div>
     </div>
     <div class="problem-item">
       <div class="problem-icon">📋</div>
       <div>
-        <h4>Planillas duplicadas por todos lados</h4>
-        <p>Cada área tiene su propio Excel. Nadie sabe cuál es la versión real. La información no fluye.</p>
+        <h4>Cada área tiene su propia verdad</h4>
+        <p>Excels duplicados, versiones distintas, datos que no llegan a quien los necesita. La información no circula.</p>
+      </div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-icon">📦</div>
+      <div>
+        <h4>El stock dice una cosa, el depósito otra</h4>
+        <p>La información no se actualiza en tiempo real y tu equipo pierde horas reconciliando planillas en lugar de vender.</p>
       </div>
     </div>
     <div class="problem-item">
       <div class="problem-icon">⌨️</div>
       <div>
-        <h4>Carga manual de datos todo el día</h4>
-        <p>Tu equipo gasta horas copiando y pegando en vez de atender clientes o hacer crecer el negocio.</p>
-      </div>
-    </div>
-    <div class="problem-item">
-      <div class="problem-icon">📉</div>
-      <div>
-        <h4>Sin claridad en la rentabilidad real</h4>
-        <p>¿Cuánto ganaste esta semana? ¿Qué producto conviene vender más? Nadie tiene esa respuesta rápida.</p>
+        <h4>Tu equipo copia datos todo el día</h4>
+        <p>Horas perdidas en tareas repetitivas que una automatización bien diseñada haría en segundos.</p>
       </div>
     </div>
     <div class="problem-item">
       <div class="problem-icon">👻</div>
       <div>
-        <h4>Clientes que se pierden sin seguimiento</h4>
-        <p>Compraron una vez y desaparecieron. Nadie los llamó porque no había sistema que lo recordara.</p>
+        <h4>El dueño no puede desconectarse</h4>
+        <p>La operación depende de que esté mirando. Si no está, las cosas se caen.</p>
       </div>
     </div>
   </div>
@@ -1061,11 +604,11 @@
   <div class="services-header">
     <div>
       <div class="section-label">Lo que construimos</div>
-      <h2 class="section-title">Sistemas que trabajan mientras vos atendés el negocio</h2>
+      <h2 class="section-title">Soluciones para cada punto de fricción</h2>
     </div>
     <div>
       <p class="services-intro">
-        Cada solución está diseñada sobre herramientas que ya usás. No instalamos software raro. No te hacemos depender de plataformas caras. Construimos, y te entregamos algo que tu equipo puede operar desde el primer día.
+        Cada automatización parte de un proceso ordenado. Primero mapeamos, después diseñamos el flujo, y recién entonces construimos la solución.
       </p>
     </div>
   </div>
@@ -1080,19 +623,20 @@
       <div class="service-card">
         <div class="service-num">01</div>
         <h3>Alta de Cliente Automatizada</h3>
-        <p>Un formulario simple dispara todo el ecosistema: valida los datos, crea la carpeta en Drive, manda el mail de bienvenida y da el alta en tu planilla. Tu equipo no hace nada. Tu cliente recibe una experiencia prolija desde el primer minuto.</p>
+        <p>Un formulario dispara todo el flujo: valida datos, crea la carpeta en Drive, manda el mail de bienvenida y da el alta en el CRM. El cliente entra al ecosistema sin que nadie mueva un dedo.</p>
         <div class="service-tags">
           <span class="tag">Google Forms</span>
-          <span class="tag">Google Sheets</span>
-          <span class="tag">Scripts</span>
+          <span class="tag">Google Drive</span>
+          <span class="tag">Gmail</span>
+          <span class="tag">Sheets</span>
         </div>
       </div>
       <div class="service-card">
         <div class="service-num">02</div>
         <h3>Generador Automático de Presupuestos</h3>
-        <p>Genera presupuestos formales en PDF. Los envia por mail y  guarda el historial automáticamente en tu planilla. Cero carga manual.</p>
+        <p>El pedido entra, el presupuesto en PDF sale solo. Se envía por mail y queda registrado en la planilla. El flujo de ventas no se corta en el medio.</p>
         <div class="service-tags">
-          <span class="tag">Scripts</span>
+          <span class="tag">Apps Script</span>
           <span class="tag">Google Docs</span>
           <span class="tag">Gmail</span>
         </div>
@@ -1100,7 +644,7 @@
       <div class="service-card">
         <div class="service-num">03</div>
         <h3>Seguimiento Automático de Clientes</h3>
-        <p>El sistema detecta clientes recurrentes que no compraron en el tiempo esperado y les envía un recordatorio personalizado. Reactivación automática de ventas.</p>
+        <p>Cuando un cliente recurrente deja de comprar, el flujo lo detecta y dispara un recordatorio personalizado. La reactivación ocurre sola, sin que nadie tenga que acordarse.</p>
         <div class="service-tags">
           <span class="tag">Gmail API</span>
           <span class="tag">Make.com</span>
@@ -1114,13 +658,13 @@
   <div class="service-category fade-up">
     <div class="category-label">
       <div class="cat-dot" style="background: var(--accent2);"></div>
-      Operaciones y gestión · Back Office
+      Operaciones · Back Office
     </div>
     <div class="services-row">
       <div class="service-card">
         <div class="service-num">04</div>
         <h3>CRM en Google Sheets</h3>
-        <p>Base de datos viva de tus clientes con historial de compras, notas internas, alertas visuales y un panel de control personalizado. Sin suscripciones.</p>
+        <p>Base de datos viva de tus clientes con historial de compras, notas internas, alertas visuales y panel de control. Sin suscripciones.</p>
         <div class="service-tags">
           <span class="tag">Google Sheets</span>
           <span class="tag">Apps Script</span>
@@ -1129,193 +673,237 @@
       </div>
       <div class="service-card">
         <div class="service-num">05</div>
-        <h3>Extractor Inteligente de Pedidos</h3>
-        <p>Lee mails y mensajes, extrae productos y cantidades con IA, y los carga automáticamente en tu planilla. Reduce errores humanos al mínimo.</p>
-        <div class="service-tags">
-          <span class="tag">Gmail API</span>
-          <span class="tag">Gemini API</span>
-          <span class="tag">Make.com</span>
-        </div>
-      </div>
-      <div class="service-card">
-        <div class="service-num">06</div>
-        <h3>Gestión de Stock Automatizado</h3>
-        <p>Descuento automático al registrar una venta, alertas de reposición antes de quedarte sin stock y análisis predictivo de faltantes por temporada.</p>
+        <h3>Stock en Tiempo Real</h3>
+        <p>Cada venta descuenta sola. Cada faltante se detecta antes de que sea un problema. El stock deja de ser una foto vieja para convertirse en información que avisa.</p>
         <div class="service-tags">
           <span class="tag">Google Sheets</span>
           <span class="tag">Apps Script</span>
           <span class="tag">Alertas</span>
         </div>
       </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <h3>Panel de Control Operativo</h3>
+        <p>Un dashboard centralizado que muestra en tiempo real: ventas del día, stock crítico, clientes sin atender y tareas pendientes. Todo en una sola pantalla.</p>
+        <div class="service-tags">
+          <span class="tag">Google Sheets</span>
+          <span class="tag">Apps Script</span>
+          <span class="tag">Looker Studio</span>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- MARKETING -->
-  <div class="service-category fade-up">
-    <div class="category-label">
-      <div class="cat-dot" style="background: var(--accent3);"></div>
-      Marketing y fidelización
-    </div>
-    <div class="services-row">
-      <div class="service-card">
-        <div class="service-num">07</div>
-        <h3>Mail Masivo Personalizado desde Gmail</h3>
-        <p>Enviás campañas masivas desde tu propia cuenta de Gmail, con personalización total por cliente. Sin plataformas externas, sin costos mensuales altos.</p>
-        <div class="service-tags">
-          <span class="tag">Gmail API</span>
-          <span class="tag">Google Sheets</span>
-          <span class="tag">Apps Script</span>
-        </div>
+
+<!-- MODELO 4 NIVELES -->
+<section id="niveles">
+  <div class="section-label">Cómo trabajamos</div>
+  <h2 class="section-title">El modelo de 4 niveles</h2>
+  <p class="section-desc">Cada etapa tiene valor propio y habilita a la siguiente. El cliente decide hasta dónde avanzar con información real en la mano.</p>
+
+  <div class="niveles-grid fade-up">
+
+    <div class="nivel-card">
+      <span class="nivel-number">01</span>
+      <div class="nivel-tag">Diagnóstico</div>
+      <h3>Entender antes de tocar nada</h3>
+      <p class="nivel-sub">Mapeamos cómo funciona tu empresa hoy, sin asumir nada.</p>
+      <div class="nivel-items">
+        <div class="nivel-item">Relevamiento completo de procesos actuales</div>
+        <div class="nivel-item">Identificación de fricciones y cuellos de botella</div>
+        <div class="nivel-item">Mapa de cómo circula la información hoy</div>
+        <div class="nivel-item">Priorización por impacto y esfuerzo</div>
+        <div class="nivel-item">Informe ejecutivo con hallazgos</div>
       </div>
-      <div class="service-card">
-        <div class="service-num">08</div>
-        <h3>Reporte Semanal de Salud del Negocio</h3>
-        <p>Todos los lunes recibís un resumen automático: ventas de la semana, producto más rentable, clientes top y comparación con la semana anterior. Sin hacer nada.</p>
-        <div class="service-tags">
-          <span class="tag">Google Sheets</span>
-          <span class="tag">Gmail</span>
-          <span class="tag">Analytics</span>
-        </div>
+      <div class="nivel-footer">
+        <div class="nivel-footer-item"><strong>Duración:</strong> 1 a 2 semanas</div>
+        <div class="nivel-footer-item"><strong>Entregable:</strong> Informe de diagnóstico + mapa de procesos</div>
       </div>
     </div>
+
+    <div class="nivel-card">
+      <span class="nivel-number">02</span>
+      <div class="nivel-tag">Ordenamiento</div>
+      <h3>Limpiar antes de automatizar</h3>
+      <p class="nivel-sub">Documentamos y diseñamos los procesos. Un proceso desordenado automatizado sigue siendo un problema.</p>
+      <div class="nivel-items">
+        <div class="nivel-item">Diseño del flujograma visual de cada proceso</div>
+        <div class="nivel-item">Definición de quién hace qué y cuándo</div>
+        <div class="nivel-item">Eliminación de pasos innecesarios</div>
+        <div class="nivel-item">Documentación en Google Sheets / Docs</div>
+        <div class="nivel-item">Validación con el equipo operativo</div>
+      </div>
+      <div class="nivel-footer">
+        <div class="nivel-footer-item"><strong>Duración:</strong> 2 a 4 semanas</div>
+        <div class="nivel-footer-item"><strong>Entregable:</strong> Flujogramas + documentación de cada proceso</div>
+      </div>
+    </div>
+
+    <div class="nivel-card">
+      <span class="nivel-number">03</span>
+      <div class="nivel-tag">Automatización con IA</div>
+      <h3>Recién acá entra la tecnología</h3>
+      <p class="nivel-sub">Con los procesos claros, automatizamos los de mayor impacto.</p>
+      <div class="nivel-items">
+        <div class="nivel-item">Automatizaciones sobre procesos documentados</div>
+        <div class="nivel-item">IA para procesamiento de datos</div>
+        <div class="nivel-item">Conexión entre herramientas</div>
+        <div class="nivel-item">Capacitación del equipo que lo va a operar</div>
+        <div class="nivel-item">Documentación técnica completa</div>
+      </div>
+      <div class="nivel-footer">
+        <div class="nivel-footer-item"><strong>Duración:</strong> 4 a 8 semanas según alcance</div>
+        <div class="nivel-footer-item"><strong>Entregable:</strong> Automatizaciones funcionando + equipo capacitado</div>
+      </div>
+    </div>
+
+    <div class="nivel-card">
+      <span class="nivel-number">04</span>
+      <div class="nivel-tag">Mantenimiento</div>
+      <h3>Los procesos evolucionan</h3>
+      <p class="nivel-sub">Las automatizaciones acompañan el crecimiento del negocio.</p>
+      <div class="nivel-items">
+        <div class="nivel-item">Soporte ante consultas y problemas</div>
+        <div class="nivel-item">Ajustes cuando el negocio cambia o crece</div>
+        <div class="nivel-item">Revisión de indicadores</div>
+      </div>
+      <div class="nivel-footer">
+        <div class="nivel-footer-item"><strong>Duración:</strong> Fee mensual, sin permanencia mínima</div>
+        <div class="nivel-footer-item"><strong>Entregable:</strong> Operación estable y en mejora continua</div>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <!-- VALUE PROP -->
-<section id="diferencial">
+<section id="diferencial" style="background: var(--surface);">
   <div class="section-label">Por qué CERCANA.IA</div>
   <div class="value-grid fade-up">
     <div class="value-quote">
-      "La tecnología no tiene que ser lejana ni complicada. Tiene que ser cercana, clara y útil."
+      "Antes de automatizar, hay que entender. Ese es nuestro punto de partida — y lo que nos diferencia."
     </div>
     <div class="differentials">
       <div class="diff-item">
-        <div class="diff-icon">🧠</div>
+        <div class="diff-icon">🗺️</div>
         <div>
-          <h4>Consultora + Builder en una</h4>
-          <p>No solo diseñamos el sistema. Lo construimos, lo implementamos y te acompañamos mientras funciona.</p>
+          <h4>Primero ordenamos, después automatizamos</h4>
+          <p>No llegamos con tecnología. Llegamos a entender. La automatización viene cuando los procesos están listos para serlo.</p>
         </div>
       </div>
       <div class="diff-item">
         <div class="diff-icon">💼</div>
         <div>
-          <h4>20 años de experiencia comercial en IT</h4>
-          <p>Entendemos de negocios antes que de tecnología. La solución siempre está al servicio del resultado, no al revés.</p>
+          <h4>20 años de experiencia en IT y negocios</h4>
+          <p>Sabemos dónde se traban las operaciones reales. No aplicamos soluciones genéricas: diseñamos para tu empresa específica.</p>
         </div>
       </div>
       <div class="diff-item">
         <div class="diff-icon">🔧</div>
         <div>
-          <h4>Sin suscripciones innecesarias en dólares</h4>
-          <p>Trabajamos sobre herramientas que ya tenés o que son gratuitas. Tu sistema no depende de que otra empresa no suba el precio.</p>
+          <h4>Sin suscripciones en dólares innecesarias</h4>
+          <p>Tu operación no queda rehén de plataformas caras ni de precios que cambian.</p>
         </div>
       </div>
       <div class="diff-item">
         <div class="diff-icon">🇦🇷</div>
         <div>
-          <h4>Diseñado para la realidad argentina</h4>
-          <p>No aplicamos plantillas importadas. Cada sistema se adapta a cómo funciona tu negocio, tu equipo y tu contexto.</p>
+          <h4>Pensado para el comercio argentino</h4>
+          <p>No importamos metodologías de afuera. Diseñamos para tu contexto, tu equipo y tu realidad.</p>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section id="proceso">
-  <div class="section-label">Cómo trabajamos</div>
-  <h2 class="section-title">De la consulta al sistema funcionando</h2>
-  <p class="section-desc">Un proceso claro, sin rodeos, enfocado en que tu operación mejore lo antes posible.</p>
-
-  <div class="steps fade-up">
-    <div class="step">
-      <div class="step-number">01</div>
-      <h3>Diagnóstico Operativo</h3>
-      <p>Analizamos cómo funciona hoy tu operación: dónde se pierde tiempo, dónde hay errores, qué información no fluye. Una mirada honesta antes de proponer cualquier solución.</p>
-      <div class="step-detail">→ Reunión + informe de oportunidades</div>
-    </div>
-    <div class="step">
-      <div class="step-number">02</div>
-      <h3>Diseño e Implementación</h3>
-      <p>Construimos el sistema adaptado a tu negocio: automatizaciones, dashboards, agentes de IA. Te mostramos el avance en tiempo real y ajustamos según tus necesidades.</p>
-      <div class="step-detail">→ Setup fee único, entrega funcional</div>
-    </div>
-    <div class="step">
-      <div class="step-number">03</div>
-      <h3>Mantenimiento y Mejora</h3>
-      <p>Una vez implementado, te acompañamos con un abono mensual: soporte, actualizaciones, nuevas automatizaciones y optimizaciones a medida que tu negocio crece.</p>
-      <div class="step-detail">→ Abono mensual en pesos</div>
     </div>
   </div>
 </section>
 
 <!-- STACK -->
 <section class="stack-section">
-  <div class="section-label">El stack que usamos</div>
-  <h2 class="section-title">Herramientas que ya conocés</h2>
-  <p class="section-desc">Nada nuevo que aprender. Nada raro que instalar. Todo sobre plataformas probadas y mayormente gratuitas.</p>
+  <div class="section-label">Las herramientas del flujo</div>
+  <h2 class="section-title">Tecnología que ya conocés, conectada de forma inteligente</h2>
+  <p class="section-desc">Construimos sobre herramientas que ya usás. Sin instalar nada raro, sin cambiar todo de golpe.</p>
 
   <div class="stack-grid fade-up">
     <div class="stack-item"><span class="stack-icon">📊</span> Google Sheets</div>
+    <div class="stack-item"><span class="stack-icon">📝</span> Google Docs</div>
     <div class="stack-item"><span class="stack-icon">⚡</span> Google Apps Script</div>
     <div class="stack-item"><span class="stack-icon">🔗</span> Make.com</div>
     <div class="stack-item"><span class="stack-icon">🤖</span> OpenAI API</div>
     <div class="stack-item"><span class="stack-icon">💡</span> Gemini API</div>
     <div class="stack-item"><span class="stack-icon">💬</span> WhatsApp API</div>
     <div class="stack-item"><span class="stack-icon">📧</span> Gmail API</div>
-    <div class="stack-item"><span class="stack-icon">📱</span> ManyChat</div>
+    <div class="stack-item"><span class="stack-icon">📁</span> Google Drive</div>
   </div>
 </section>
 
 <!-- PRICING -->
 <section id="precios">
   <div class="section-label">Tarifas</div>
-  <h2 class="section-title">Inversión clara desde el inicio</h2>
-  <p class="section-desc">Tres momentos distintos de relación. Podés empezar por el diagnóstico y decidir después.</p>
+  <h2 class="section-title">Cuatro niveles, cuatro inversiones</h2>
+  <p class="section-desc">Podés arrancar por el diagnóstico y decidir si avanzar con información real en la mano. Sin compromisos anticipados.</p>
 
   <div class="pricing-grid fade-up">
+
     <div class="price-card">
-      <h3>Diagnóstico Operativo</h3>
-      <p class="price-desc">Revisamos tu operación completa y te entregamos un informe con los puntos de dolor, las oportunidades de automatización y una hoja de ruta concreta.</p>
+      <div class="price-nivel">Nivel 1</div>
+      <h3>Diagnóstico</h3>
+      <p class="price-desc">Mapeamos tu operación completa y entregamos un informe con las fricciones y una hoja de ruta concreta.</p>
       <p class="price-amount">Tarifa única</p>
       <ul class="price-features">
         <li>Reunión de relevamiento</li>
-        <li>Análisis de flujos de trabajo actuales</li>
-        <li>Informe escrito de oportunidades</li>
-        <li>Priorización de mejoras por impacto</li>
-        <li>Descontable si avanzás con la implementación</li>
+        <li>Mapa de procesos actuales</li>
+        <li>Informe de fricciones y oportunidades</li>
+        <li>Priorización por impacto</li>
+        <li>Descontable si avanzás</li>
       </ul>
       <a href="#contacto" class="price-cta">Solicitar diagnóstico</a>
     </div>
 
-    <div class="price-card featured">
-      <div class="price-badge">Más elegido</div>
-      <h3>Implementación + Abono</h3>
-      <p class="price-desc">Setup completo del sistema diseñado para tu negocio, más soporte y optimización mensual para que todo siga funcionando y mejorando.</p>
-      <p class="price-amount">Setup + abono mensual</p>
-      <ul class="price-features">
-        <li>Construcción del sistema completo</li>
-        <li>Capacitación de tu equipo</li>
-        <li>Soporte mensual</li>
-        <li>Optimizaciones y mejoras continuas</li>
-        <li>Todo en pesos, sin sorpresas</li>
-      </ul>
-      <a href="#contacto" class="price-cta">Quiero mi sistema</a>
-    </div>
-
     <div class="price-card">
-      <h3>Servicio Individual</h3>
-      <p class="price-desc">Si sabés exactamente qué querés, podemos implementar un módulo específico sin necesidad de diagnóstico previo.</p>
+      <div class="price-nivel">Nivel 2</div>
+      <h3>Ordenamiento</h3>
+      <p class="price-desc">Documentamos y limpiamos los procesos antes de tocar tecnología. La base de cualquier buena automatización.</p>
       <p class="price-amount">Por proyecto</p>
       <ul class="price-features">
-        <li>Un módulo o automatización específica</li>
-        <li>Entrega en tiempo acordado</li>
-        <li>Documentación incluida</li>
-        <li>Mantenimiento opcional</li>
-        <li>Ideal para equipos técnicos</li>
+        <li>Flujogramas visuales por proceso</li>
+        <li>Definición de roles y responsables</li>
+        <li>Eliminación de pasos innecesarios</li>
+        <li>Documentación en Google Workspace</li>
+        <li>Validación con el equipo</li>
       </ul>
       <a href="#contacto" class="price-cta">Consultar proyecto</a>
     </div>
+
+    <div class="price-card featured">
+      <div class="price-badge">Más elegido</div>
+      <div class="price-nivel">Nivel 3</div>
+      <h3>Automatización con IA</h3>
+      <p class="price-desc">Con los procesos ordenados, implementamos las automatizaciones de mayor impacto usando IA y Google Workspace.</p>
+      <p class="price-amount">Setup fee único</p>
+      <ul class="price-features">
+        <li>Automatizaciones sobre procesos documentados</li>
+        <li>IA para texto, voz y datos</li>
+        <li>Capacitación del equipo</li>
+        <li>Documentación técnica completa</li>
+        <li>Todo en pesos, sin sorpresas</li>
+      </ul>
+      <a href="#contacto" class="price-cta">Quiero automatizar</a>
+    </div>
+
+    <div class="price-card">
+      <div class="price-nivel">Nivel 4</div>
+      <h3>Mantenimiento</h3>
+      <p class="price-desc">Abono mensual para que la operación siga funcionando y mejorando a medida que el negocio crece.</p>
+      <p class="price-amount">Abono mensual</p>
+      <ul class="price-features">
+        <li>Soporte y ajustes continuos</li>
+        <li>Nuevas automatizaciones incluidas</li>
+        <li>Revisión mensual de indicadores</li>
+        <li>Prioridad de atención</li>
+        <li>En pesos, sin permanencia mínima</li>
+      </ul>
+      <a href="#contacto" class="price-cta">Consultar abono</a>
+    </div>
+
   </div>
 </section>
 
@@ -1324,45 +912,52 @@
   <div class="section-label">Quiénes somos</div>
   <div class="about-grid">
     <div class="about-text fade-up">
-      <h2>La tecnología que te faltaba estaba más cerca de lo que creías</h2>
+      <h2> Antes de automatizar, hay que documentar</h2>
       <p>
-        <strong>CERCANA.IA</strong> nace de una convicción simple: la Inteligencia Artificial no es para las grandes empresas. Es para el dueño de un comercio de tres empleados que llega tarde a casa porque estuvo cargando pedidos a mano todo el día.
+        <strong>CERCANA.IA</strong> nace de una convicción simple: el problema de la mayoría de las PyMEs no es la falta de tecnología. Es la falta de procesos claros. Y poner tecnología sobre el caos solo acelera el caos.
       </p>
       <p>
-        Somos una consultora especializada en comercios y distribuidoras de CABA y GBA. No vendemos software complejo. <strong>Diseñamos sistemas cercanos, prácticos y adaptados a la realidad del negocio argentino.</strong>
+        Somos una consultora especializada en comercios y PYMES de todo el país. Trabajamos en cuatro etapas: primero entendemos, después ordenamos, luego automatizamos y finalmente acompañamos. <strong>En ese orden, siempre.</strong>
       </p>
       <p>
-        Con más de 20 años de experiencia en el sector tecnológico y comercial, sabemos que la diferencia entre un sistema que se usa y uno que nadie toca está en si fue diseñado pensando en las personas que lo van a operar.
+        Con más de 20 años de experiencia en tecnología y negocios, sabemos que la diferencia entre una automatización que funciona y una que nadie usa está en si los procesos estaban listos para dar el salto.
       </p>
     </div>
     <div class="about-stats fade-up">
       <div class="stat-box">
         <div class="stat-num">20<span>+</span></div>
-        <div class="stat-label">Años de experiencia comercial en tecnología</div>
+        <div class="stat-label">Años conectando tecnología con operaciones reales</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Niveles de trabajo claros y progresivos</div>
       </div>
       <div class="stat-box">
         <div class="stat-num">0<span>$</span></div>
         <div class="stat-label">Suscripciones en dólares innecesarias que te hacemos pagar</div>
       </div>
       <div class="stat-box">
-        <div class="stat-num">8<span>+</span></div>
-        <div class="stat-label">Módulos listos para implementar en tu negocio</div>
-      </div>
-      <div class="stat-box">
         <div class="stat-num">1<span>er</span></div>
-        <div class="stat-label">Diagnóstico gratuito, sin compromiso</div>
+        <div class="stat-label">Diagnóstico sin compromiso</div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- PARA VOS BANNER -->
+<div class="para-vos-banner">
+  <h3>¿No estás seguro si CERCANA.IA es para tu empresa?</h3>
+  <p>Antes de escribirnos, leé esto. En dos minutos sabés si tiene sentido hablar.</p>
+  <a href="para-vos.html" class="btn-accent-outline">Descubrí si este servicio es para vos →</a>
+</div>
+
 <!-- CTA -->
 <section class="cta-section" id="contacto">
   <div class="cta-glow"></div>
-  <h2>¿Listos para que <br><span class="accent">tu negocio funcione solo?</span></h2>
-  <p>Empezamos con un diagnóstico. Sin presión, sin compromisos. Solo una conversación honesta sobre cómo podés mejorar tu operación.</p>
+  <h2>¿Listo para entender <br><span class="accent">cómo funciona tu operación?</span></h2>
+  <p>Empezamos con un diagnóstico. Sin presión, sin compromisos. Solo una conversación honesta sobre cómo funciona tu empresa hoy y qué se puede mejorar.</p>
   <div class="cta-actions">
-    <a href="https://wa.me/5491123922007?text=Hola!%20Quiero%20hacer%20un%20diagnóstico%20operativo%20con%20CERCANA.IA" class="btn-wa" target="_blank">
+    <a href="https://wa.me/5491123922007?text=Hola!%20Quiero%20un%20diagn%C3%B3stico%20operativo%20con%20CERCANA.IA" class="btn-wa" target="_blank">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       Escribinos por WhatsApp
     </a>
@@ -1375,24 +970,15 @@
   <div class="footer-grid">
     <div class="footer-brand">
       <a href="#" class="logo">CERCANA<span>.IA</span></a>
-      <p>Sistemas operativos con IA para comercios y distribuidoras de CABA y GBA. La tecnología que te faltaba, más cerca de lo que pensabas.</p>
+      <p>Optimizacion y automatización de procesos para PyMEs. Primero ordenamos. Después automatizamos.</p>
     </div>
-    <div class="footer-col">
-      <h4>Servicios</h4>
-      <ul>
-        <li><a href="#servicios">Agente IA para WhatsApp</a></li>
-        <li><a href="#servicios">CRM en Google Sheets</a></li>
-        <li><a href="#servicios">Gestión de Stock</a></li>
-        <li><a href="#servicios">Presupuestos automáticos</a></li>
-        <li><a href="#servicios">Reportes semanales</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
+       <div class="footer-col">
       <h4>Empresa</h4>
       <ul>
         <li><a href="#nosotros">Quiénes somos</a></li>
-        <li><a href="#proceso">Cómo trabajamos</a></li>
+        <li><a href="#niveles">Cómo trabajamos</a></li>
         <li><a href="#precios">Tarifas</a></li>
+        <li><a href="para-vos.html">¿Es para vos?</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
     </div>
@@ -1404,26 +990,24 @@
 </footer>
 
 <script>
-  // Intersection Observer for fade-up animations
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.05, rootMargin: '0px 0px -50px 0px' });
 
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-  // Smooth nav highlight
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
 
   window.addEventListener('scroll', () => {
     let current = '';
     sections.forEach(section => {
-      const sectionTop = section.offsetTop - 120;
-      if (window.scrollY >= sectionTop) {
+      if (window.scrollY >= section.offsetTop - 120) {
         current = section.getAttribute('id');
       }
     });
@@ -1435,6 +1019,5 @@
     });
   });
 </script>
-
 </body>
 </html>
