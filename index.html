@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEMON — El área externa de Operaciones Digitales de tu PyME</title>
+<meta name="description" content="LEMON se convierte en el área externa de Operaciones Digitales de tu empresa: ordenamos procesos, organizamos información e incorporamos automatización e IA, mes a mes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F5EF;
+    --paper-alt:#ECEEE1;
+    --ink:#14171A;
+    --ink-2:#1D2521;
+    --graphite:#5B645F;
+    --line:#D9DCCC;
+    --line-dark:rgba(244,245,239,0.16);
+    --lemon:#CFE022;
+    --lemon-deep:#AEBE1B;
+    --clay:#BE5B34;
+
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+
+    --max: 760px;
+    --pad: clamp(24px, 6vw, 64px);
+    --section-pad: clamp(64px, 11vw, 132px);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:var(--display);
+    font-weight:600;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit;}
+
+  img,svg{display:block; max-width:100%;}
+
+  ::selection{background:var(--lemon); color:var(--ink);}
+
+  :focus-visible{outline:2px solid var(--ink); outline-offset:3px; border-radius:2px;}
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding-left:var(--pad);
+    padding-right:var(--pad);
+  }
+
+  .wrap-wide{
+    max-width:980px;
+    margin:0 auto;
+    padding-left:var(--pad);
+    padding-right:var(--pad);
+  }
+
+  .kicker{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.09em;
+    text-transform:uppercase;
+    color:var(--graphite);
+    margin-bottom:22px;
+  }
+  .kicker::before{
+    content:"";
+    display:inline-block;
+    width:22px; height:1px;
+    background:var(--graphite);
+  }
+  section.dark .kicker,
+  section.dark .kicker::before{ color:rgba(244,245,239,0.55); background:rgba(244,245,239,0.4); }
+
+  section{ position:relative; }
+
+  /* ---------- HEADER ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(244,245,239,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  header.site .inner{
+    max-width:1280px;
+    margin:0 auto;
+    padding:16px var(--pad);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+  }
+  .wordmark{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:20px;
+    letter-spacing:-0.01em;
+    flex:none;
+  }
+  .wordmark span{ color:var(--lemon-deep); }
+
+  .site-nav{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex:1 1 auto;
+    min-width:0;
+    overflow-x:auto;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+  }
+  .site-nav::-webkit-scrollbar{ display:none; }
+  .site-nav a{
+    flex:none;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--graphite);
+    text-decoration:none;
+    white-space:nowrap;
+    transition:color .15s ease;
+  }
+  .site-nav a:hover{ color:var(--ink); }
+
+  @media (max-width: 980px){
+    .site-nav{ display:none; }
+  }
+
+  /* ---------- BUTTON (single CTA style, used everywhere) ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--lemon);
+    color:var(--ink);
+    font-family:var(--body);
+    font-weight:600;
+    font-size:15px;
+    padding:13px 22px;
+    border-radius:3px;
+    border:1px solid var(--ink);
+    text-decoration:none;
+    white-space:nowrap;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{ background:var(--lemon-deep); transform:translateY(-1px); }
+  .btn:active{ transform:translateY(0); }
+  .btn .arrow{ transition:transform .15s ease; }
+  .btn:hover .arrow{ transform:translateX(3px); }
+  .btn-sm{ padding:9px 16px; font-size:13.5px; flex:none; }
+
+  section.dark .btn{ border-color:var(--ink); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding-top:clamp(72px, 14vw, 140px);
+    padding-bottom:clamp(64px, 11vw, 120px);
+    background-image:radial-gradient(rgba(20,23,26,0.07) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  .hero .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.09em;
+    text-transform:uppercase;
+    color:var(--graphite);
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 6.4vw, 4.4rem);
+    max-width:15ch;
+  }
+  .hero .sub{
+    margin-top:28px;
+    max-width:56ch;
+    font-size:clamp(1.05rem, 2vw, 1.2rem);
+    color:var(--ink-2);
+  }
+  .hero .actions{ margin-top:40px; }
+
+  /* ---------- IDEA ---------- */
+  .idea{ padding-top:var(--section-pad); padding-bottom:var(--section-pad); }
+  .idea p{ font-size:clamp(1.05rem, 1.8vw, 1.25rem); color:var(--ink-2); }
+  .idea p + p{ margin-top:20px; }
+  .idea .standout{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.3rem, 2.6vw, 1.7rem);
+    color:var(--ink);
+    margin:30px 0;
+  }
+
+  /* ---------- PROBLEMA ---------- */
+  .problema{
+    background:var(--paper-alt);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding-top:var(--section-pad); padding-bottom:var(--section-pad);
+  }
+  .problema h2{ font-size:clamp(1.6rem, 3.6vw, 2.3rem); max-width:20ch; margin-bottom:40px; }
+  .problem-list{ list-style:none; display:flex; flex-direction:column; }
+  .problem-list li{
+    display:flex; align-items:flex-start; gap:16px;
+    padding:16px 0;
+    border-top:1px solid var(--line);
+    font-size:1.05rem;
+    color:var(--ink-2);
+  }
+  .problem-list li:last-child{ border-bottom:1px solid var(--line); }
+  .problem-list li::before{
+    content:"";
+    flex:none;
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--clay);
+    margin-top:9px;
+  }
+  .problema .close{
+    margin-top:36px;
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(1.15rem, 2.2vw, 1.4rem);
+    max-width:38ch;
+  }
+
+  /* ---------- CATEGORIA ---------- */
+  .categoria{ padding-top:var(--section-pad); padding-bottom:var(--section-pad); }
+  .categoria h2{ font-size:clamp(1.6rem, 3.6vw, 2.3rem); max-width:18ch; margin-bottom:28px; }
+  .categoria p{ font-size:clamp(1.02rem, 1.7vw, 1.15rem); color:var(--ink-2); max-width:58ch; }
+  .categoria p + p{ margin-top:18px; }
+  .categoria .emph{ color:var(--ink); font-weight:600; }
+
+  /* ---------- METODO (signature dark section) ---------- */
+  .metodo{
+    background:var(--ink);
+    color:var(--paper);
+    padding-top:var(--section-pad); padding-bottom:var(--section-pad);
+  }
+  .metodo h2{ color:var(--paper); font-size:clamp(1.7rem, 3.8vw, 2.5rem); max-width:16ch; }
+  .metodo p{ margin-top:22px; color:rgba(244,245,239,0.78); font-size:clamp(1.02rem, 1.7vw, 1.15rem); max-width:56ch; }
+
+  .flow{
+    margin-top:64px;
+    display:flex;
+    align-items:stretch;
+    gap:0;
+  }
+  .flow-node{
+    flex:1 1 0;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .flow-node .dot{
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--lemon);
+  }
+  .flow-node .label{
+    font-family:var(--mono);
+    font-size:12.5px;
+    line-height:1.35;
+    letter-spacing:0.01em;
+    color:var(--paper);
+    max-width:13ch;
+  }
+  .flow-node:last-child .label{ color:var(--lemon); }
+  .flow-line{
+    flex:1 1 0;
+    align-self:flex-start;
+    margin-top:4px;
+    height:1px;
+    min-width:12px;
+    position:relative;
+    background:rgba(244,245,239,0.18);
+    overflow:hidden;
+  }
+  .flow-line::after{
+    content:"";
+    position:absolute;
+    top:0; left:-40%;
+    width:40%; height:100%;
+    background:var(--lemon);
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .flow-line::after{ animation:flow-move 3.2s ease-in-out infinite; }
+  }
+  @keyframes flow-move{
+    0%{ left:-40%; }
+    60%{ left:100%; }
+    100%{ left:100%; }
+  }
+  .metodo .close{
+    margin-top:56px;
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(1.1rem, 2.1vw, 1.3rem);
+    color:var(--paper);
+    max-width:40ch;
+    border-top:1px solid rgba(244,245,239,0.2);
+    padding-top:28px;
+  }
+
+  @media (max-width: 720px){
+    .flow{ flex-direction:column; align-items:flex-start; gap:0; }
+    .flow-node{ flex:none; width:100%; flex-direction:row; align-items:center; }
+    .flow-node .label{ max-width:none; }
+    .flow-line{
+      flex:none; width:1px; height:26px; min-width:0;
+      margin-left:4.5px; margin-top:0;
+    }
+    .flow-line::after{
+      top:-40%; left:0; width:100%; height:40%;
+    }
+    @media (prefers-reduced-motion: no-preference){
+      .flow-line::after{ animation:flow-move-v 3.2s ease-in-out infinite; }
+    }
+    @keyframes flow-move-v{
+      0%{ top:-40%; }
+      60%{ top:100%; }
+      100%{ top:100%; }
+    }
+  }
+
+  /* ---------- HACEMOS ---------- */
+  .hacemos{ padding-top:var(--section-pad); padding-bottom:var(--section-pad); }
+  .hacemos h2{ font-size:clamp(1.6rem, 3.6vw, 2.3rem); max-width:16ch; margin-bottom:48px; }
+  .grid-4{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border-top:1px solid var(--line);
+    border-left:1px solid var(--line);
+  }
+  .grid-4 .cell{
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:32px clamp(20px, 3vw, 36px);
+  }
+  .grid-4 .cell h3{
+    font-size:1.2rem;
+    font-weight:600;
+    margin-bottom:12px;
+  }
+  .grid-4 .cell p{ color:var(--graphite); font-size:0.98rem; }
+  @media (max-width: 640px){
+    .grid-4{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- CASOS ---------- */
+  .casos{
+    background:var(--paper-alt);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding-top:var(--section-pad); padding-bottom:var(--section-pad);
+  }
+  .casos h2{ font-size:clamp(1.6rem, 3.6vw, 2.3rem); max-width:18ch; margin-bottom:44px; }
+  .case-list{ display:flex; flex-direction:column; gap:2px; }
+  .case-item{
+    border-left:3px solid var(--lemon-deep);
+    background:var(--paper);
+    padding:22px clamp(20px, 3vw, 32px);
+    font-size:1.02rem;
+    color:var(--ink-2);
+  }
+
+  /* ---------- CALIFICAR ---------- */
+  .calificar{ padding-top:var(--section-pad); padding-bottom:var(--section-pad); }
+  .calificar h2{ font-size:clamp(1.6rem, 3.6vw, 2.3rem); margin-bottom:36px; }
+  .fit-list{ list-style:none; display:flex; flex-direction:column; }
+  .fit-list li{
+    display:flex; align-items:flex-start; gap:16px;
+    padding:16px 0;
+    border-top:1px solid var(--line);
+    font-size:1.05rem;
+    color:var(--ink-2);
+  }
+  .fit-list li:last-child{ border-bottom:1px solid var(--line); }
+  .fit-list li::before{
+    content:"";
+    flex:none;
+    width:16px; height:16px;
+    margin-top:2px;
+    background:var(--lemon);
+    -webkit-mask:polygon(15% 45%, 0 60%, 40% 100%, 100% 20%, 85% 5%, 38% 75%);
+    mask:polygon(15% 45%, 0 60%, 40% 100%, 100% 20%, 85% 5%, 38% 75%);
+  }
+  .calificar .close{
+    margin-top:32px;
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(1.1rem, 2.1vw, 1.3rem);
+    max-width:38ch;
+  }
+
+  /* ---------- PORQUE ---------- */
+  .porque{
+    background:var(--paper-alt);
+    padding-top:var(--section-pad); padding-bottom:var(--section-pad);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .porque p{ font-size:clamp(1.02rem, 1.7vw, 1.15rem); color:var(--ink-2); max-width:58ch; }
+  .porque p + p{ margin-top:18px; }
+  .porque .quote{
+    margin-top:40px;
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.35rem, 3vw, 1.9rem);
+    max-width:22ch;
+    line-height:1.2;
+    padding-top:32px;
+    border-top:1px solid var(--line);
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq{ padding-top:var(--section-pad); padding-bottom:var(--section-pad); }
+  .faq h2{ font-size:clamp(1.6rem, 3.6vw, 2.3rem); margin-bottom:36px; }
+  .faq-list{ border-top:1px solid var(--line); }
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-item summary{
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:22px 0;
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(1.02rem, 1.8vw, 1.15rem);
+  }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary .plus{
+    flex:none;
+    width:20px; height:20px;
+    position:relative;
+  }
+  .faq-item summary .plus::before,
+  .faq-item summary .plus::after{
+    content:"";
+    position:absolute;
+    background:var(--ink);
+    transition:transform .2s ease;
+  }
+  .faq-item summary .plus::before{ top:9px; left:2px; width:16px; height:2px; }
+  .faq-item summary .plus::after{ top:2px; left:9px; width:2px; height:16px; }
+  .faq-item[open] summary .plus::after{ transform:rotate(90deg); opacity:0; }
+  .faq-item .answer{
+    padding-bottom:24px;
+    color:var(--graphite);
+    font-size:1rem;
+    max-width:60ch;
+  }
+
+  /* ---------- CTA FINAL (dark, echoes metodo) ---------- */
+  .cta-final{
+    background:var(--ink);
+    color:var(--paper);
+    padding-top:var(--section-pad); padding-bottom:var(--section-pad);
+    text-align:left;
+  }
+  .cta-final h2{
+    color:var(--paper);
+    font-size:clamp(1.9rem, 4.6vw, 3rem);
+    max-width:16ch;
+  }
+  .cta-final p{
+    margin-top:22px;
+    color:rgba(244,245,239,0.78);
+    font-size:clamp(1.02rem, 1.8vw, 1.2rem);
+    max-width:52ch;
+  }
+  .cta-final .actions{ margin-top:36px; }
+
+  /* ---------- FOOTER ---------- */
+  footer.site{
+    background:var(--ink-2);
+    color:rgba(244,245,239,0.6);
+    padding:34px var(--pad);
+    border-top:1px solid rgba(244,245,239,0.12);
+  }
+  footer.site .inner{
+    max-width:1180px;
+    margin:0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+  }
+  footer.site .wordmark{ color:var(--paper); font-size:16px; }
+  footer.site .wordmark span{ color:var(--lemon); }
+  footer.site .tagline{ font-family:var(--mono); font-size:12.5px; letter-spacing:0.03em; }
+
+  /* ---------- SPINE (desktop only) ---------- */
+  .spine{
+    position:fixed;
+    left:26px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:40;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .spine .track{
+    width:1px; height:150px;
+    background:#fff;
+    opacity:0.25;
+    mix-blend-mode:difference;
+    margin:6px 0;
+  }
+  .spine .num{
+    font-family:var(--mono);
+    font-size:11px;
+    color:#fff;
+    mix-blend-mode:difference;
+    opacity:0.35;
+    transition:opacity .2s ease;
+  }
+  .spine .num.active{ opacity:1; }
+  @media (min-width: 1180px){
+    .spine{ display:flex; }
+  }
+
+  @media (max-width: 480px){
+    .grid-4 .cell{ padding:26px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="spine" aria-hidden="true">
+  <span class="num" data-spine="01">01</span>
+  <div class="track"></div>
+  <span class="num" data-spine="11">11</span>
+</div>
+
+<header class="site">
+  <div class="inner">
+    <div class="wordmark">LE<span>M</span>ON</div>
+    <nav class="site-nav" aria-label="Secciones de la página">
+      <a href="#s01">Inicio</a>
+      <a href="#s02">La idea</a>
+      <a href="#s03">El problema</a>
+      <a href="#s04">La categoría</a>
+      <a href="#s05">El método</a>
+      <a href="#s06">Qué hacemos</a>
+      <a href="#s07">Casos de uso</a>
+      <a href="#s08">¿Es para vos?</a>
+      <a href="#s09">Por qué LEMON</a>
+      <a href="#s10">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="https://calendar.app.google/C7ev6NytspscjWJu5" target="_blank" rel="noopener">Agendar un diagnóstico</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1 · HERO -->
+  <section class="hero" id="s01" data-index="01">
+    <div class="wrap">
+      <div class="eyebrow">Área externa de Operaciones Digitales</div>
+      <h1>Tu empresa creció. Tu operación no.</h1>
+      <p class="sub">Cada semana aparecen tareas manuales, procesos improvisados, información desordenada y herramientas que nadie termina de aprovechar. LEMON se convierte en el área externa de Operaciones Digitales de tu empresa para que todo funcione mejor, mes a mes.</p>
+      <div class="actions">
+        <a class="btn" href="https://calendar.app.google/C7ev6NytspscjWJu5" target="_blank" rel="noopener">Agendar un diagnóstico <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · LA IDEA -->
+  <section class="idea" id="s02" data-index="02">
+    <div class="wrap">
+      <div class="kicker">02 — La idea</div>
+      <p>Toda empresa tiene alguien que vende. Alguien que administra. Muchas tienen alguien de sistemas.</p>
+      <p>Pero casi ninguna PyME tiene un equipo dedicado a mejorar, todos los meses, la forma en que opera.</p>
+      <p class="standout">Ahí entra LEMON.</p>
+      <p>Nos convertimos en una extensión de tu equipo para ordenar procesos, organizar la información, implementar automatizaciones e incorporar inteligencia artificial donde de verdad genera valor.</p>
+      <p>No vendemos software. No reemplazamos personas. Mejoramos la operación.</p>
+    </div>
+  </section>
+
+  <!-- 3 · EL PROBLEMA -->
+  <section class="problema" id="s03" data-index="03">
+    <div class="wrap">
+      <div class="kicker">03 — El problema</div>
+      <h2>Si algo de esto te suena familiar, probablemente necesites un área de Operaciones Digitales.</h2>
+      <ul class="problem-list">
+        <li>Los procesos dependen de personas puntuales.</li>
+        <li>El CRM nunca está del todo actualizado.</li>
+        <li>Hay demasiadas planillas.</li>
+        <li>La información está distribuida en distintos sistemas.</li>
+        <li>Se repiten las mismas tareas manuales todos los días.</li>
+        <li>Nadie tiene tiempo para mejorar la operación.</li>
+        <li>Las automatizaciones que había dejaron de funcionar.</li>
+        <li>La empresa crece, pero la operación no acompaña.</li>
+      </ul>
+      <p class="close">No es un problema de tecnología. Es que nadie tiene el tiempo ni el rol de mejorar cómo trabaja la empresa.</p>
+    </div>
+  </section>
+
+  <!-- 4 · QUÉ ES UN ÁREA DE OPERACIONES DIGITALES -->
+  <section class="categoria" id="s04" data-index="04">
+    <div class="wrap">
+      <div class="kicker">04 — La categoría</div>
+      <h2>¿Qué es un Área de Operaciones Digitales?</h2>
+      <p>Es el equipo que se ocupa de que la empresa funcione cada vez mejor.</p>
+      <p>No de vender. No de administrar. No de mantener la tecnología encendida.</p>
+      <p>De mejorar la operación: ordenar procesos, limpiar datos, optimizar el CRM, eliminar trabajo manual e incorporar tecnología solo donde resuelve algo real.</p>
+      <p>Las grandes empresas lo tienen adentro. Las PyMEs, casi nunca. No porque no lo necesiten, sino porque sumar esa estructura es cara y difícil de armar.</p>
+      <p><span class="emph">LEMON ocupa ese lugar desde afuera.</span> Con la experiencia de un equipo completo y sin la carga de una contratación fija.</p>
+    </div>
+  </section>
+
+  <!-- 5 · CÓMO TRABAJA LEMON (signature section) -->
+  <section class="metodo dark" id="s05" data-index="05">
+    <div class="wrap">
+      <div class="kicker">05 — El método</div>
+      <h2>Un proceso simple, de principio a fin.</h2>
+      <p>Analizamos tu operación, diseñamos la mejor solución, la implementamos y nos aseguramos de que quede funcionando correctamente. Si después necesitás soporte o nuevas mejoras, seguimos acompañándote.
+.</p>
+
+      <div class="flow">
+        <div class="flow-node"><span class="dot"></span><span class="label">Diagnóstico</span></div>
+        <div class="flow-line"></div>
+        <div class="flow-node"><span class="dot"></span><span class="label">Diseño</span></div>
+        <div class="flow-line"></div>
+        <div class="flow-node"><span class="dot"></span><span class="label">Implementación</span></div>
+        <div class="flow-line"></div>
+        <div class="flow-node"><span class="dot"></span><span class="label">Entrega</span></div>
+        <div class="flow-line"></div>
+        <div class="flow-node"><span class="dot"></span><span class="label">Soporte</span></div>
+        <div class="flow-line"></div>
+      </div>
+      <p class="close"> Cada proyecto termina con una solución funcionando, documentada y lista para que tu equipo la aproveche.</p>
+    </div>
+  </section>
+
+  <!-- 6 · QUÉ HACEMOS -->
+  <section class="hacemos" id="s06" data-index="06">
+    <div class="wrap-wide">
+      <div class="kicker">06 — Qué hacemos</div>
+      <h2>El alcance, organizado por resultado.</h2>
+      <div class="grid-4">
+        <div class="cell">
+          <h3>Diseñamos operaciones más simples.</h3>
+          <p>Analizamos cómo trabajás hoy, eliminamos pasos innecesarios, estandarizamos tareas y documentamos los procesos para que dejen de depender de una sola persona.</p>
+        </div>
+        <div class="cell">
+          <h3>Organizamos la información.</h3>
+          <p>Ordenamos el CRM, limpiamos y unificamos las bases de datos, y construimos reportes confiables para que las decisiones se tomen sobre información real.</p>
+        </div>
+        <div class="cell">
+          <h3>Eliminamos el trabajo manual.</h3>
+          <p>Automatizamos tareas repetitivas, conectamos las herramientas que ya usás e incorporamos inteligencia artificial donde ahorra tiempo de verdad.</p>
+        </div>
+        <div class="cell">
+	  <h3>Soporte operativo continuo.</h3>
+		<p>Brindamos soporte sobre los procesos y automatizaciones implementadas, resolvemos incidencias y seguimos identificando nuevas oportunidades de 		mejora para que tu operación evolucione mes a mes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · CASOS DE USO -->
+  <section class="casos" id="s07" data-index="07">
+    <div class="wrap">
+      <div class="kicker">07 — Casos de uso</div>
+      <h2>Lo abstracto, en ejemplos concretos.</h2>
+      <div class="case-list">
+        <div class="case-item">Un CRM que nadie usa se vuelve la fuente de verdad del equipo comercial. Reordenamos los campos, limpiamos los contactos duplicados, armamos las vistas que el equipo necesita y automatizamos la carga para que vender deje de significar completar planillas.</div>
+        <div class="case-item">Los presupuestos dejan de depender de una persona. Documentamos el proceso, lo automatizamos de punta a punta y sumamos un flujo de aprobación, para que la operación no se frene cuando alguien está de vacaciones.</div>
+        <div class="case-item">La información deja de estar repartida en diez planillas. Unificamos las bases, normalizamos clientes y productos y construimos un tablero único donde la dirección ve el estado del negocio sin pedirle un reporte a nadie.</div>
+        <div class="case-item">La IA empieza a hacer trabajo real. Implementamos un asistente que clasifica documentos, extrae datos y redacta respuestas, siempre integrado a los procesos que ya existen.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · ¿LEMON ES PARA TU EMPRESA? -->
+  <section class="calificar" id="s08" data-index="08">
+    <div class="wrap">
+      <div class="kicker">08 — ¿Es para vos?</div>
+      <h2>Si sentís que...</h2>
+      <ul class="fit-list">
+        <li>Tu empresa creció y la operación quedó atrás.</li>
+        <li>Hay demasiadas tareas manuales que nadie termina de resolver.</li>
+        <li>La información vive en sistemas y planillas que no se hablan entre sí.</li>
+        <li>Querés incorporar automatización o IA, pero no sabés por dónde empezar.</li>
+        <li>Nadie, hoy, tiene el tiempo de mejorar cómo trabaja la empresa.</li>
+      </ul>
+      <p class="close">Entonces probablemente necesitás un equipo que se haga cargo de mejorar la operación de tu empresa.</p>
+    </div>
+  </section>
+
+  <!-- 9 · POR QUÉ LEMON -->
+  <section class="porque" id="s09" data-index="09">
+    <div class="wrap">
+      <div class="kicker">09 — Por qué LEMON</div>
+      <p>Conocemos las PyMEs desde adentro. Más de veinte años acompañando la operación diaria de empresas nos enseñaron dónde aparecen los cuellos de botella y por qué los procesos dejan de funcionar.</p>
+      <p>Sabemos que mejorar una empresa no depende de sumar más herramientas, sino de construir una operación sólida que pueda crecer con el negocio.</p>
+      <p>La tecnología cambia. Los procesos evolucionan. Los datos crecen. Las personas cambian de rol. Nosotros nos ocupamos de que todo siga funcionando.</p>
+      <p class="quote">No somos una empresa de tecnología. Somos una empresa de operaciones que usa tecnología para que las PyMEs funcionen mejor.</p>
+    </div>
+  </section>
+
+  <!-- 10 · FAQ -->
+  <section class="faq" id="s10" data-index="10">
+    <div class="wrap">
+      <div class="kicker">10 — Preguntas frecuentes</div>
+      <h2>Antes de la reunión</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>¿En qué se diferencian de una agencia de automatización?<span class="plus"></span></summary>
+          <p class="answer">Una agencia de automatización se enfoca en automatizar procesos existentes. Nosotros empezamos por entender cómo funciona tu operación, identificamos oportunidades de mejora, ordenamos los procesos y, recién cuando tiene sentido, los automatizamos. La automatización es una herramienta que utilizamos,  nuestro trabajo primero es mejorar la operación de tu empresa.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Ya tengo a alguien de sistemas. ¿Para qué los necesito?<span class="plus"></span></summary>
+          <p class="answer">Sistemas mantiene la tecnología funcionando. Nosotros mejoramos cómo opera la empresa: procesos, datos, CRM y flujos de trabajo. Son roles distintos y se complementan.</p>
+        </details>
+  <details class="faq-item">
+          <summary>¿Necesito cambiar los sistemas que ya uso?<span class="plus"></span></summary>
+          <p class="answer">No. Trabajamos sobre las herramientas que ya utiliza tu empresa siempre que sea posible. Nuestro objetivo es mejorar la operación, no reemplazar sistemas sin necesidad.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuánto cuesta?<span class="plus"></span></summary>
+          <p class="answer">Depende de la complejidad de tu operación. Por eso empezamos con un diagnóstico: primero entendemos cómo funciona tu empresa y después definimos qué nivel de dedicación necesita LEMON. No pagás por horas, sino por que tu operación mejore de forma continua.</p>
+        </details>
+        <details class="faq-item">
+          <summary>No tengo tiempo para sumar esto ahora.<span class="plus"></span></summary>
+          <p class="answer">Justamente por eso existe LEMON. No te sumamos trabajo: nos hacemos cargo de la mejora que tu equipo nunca llega a hacer.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · CTA FINAL -->
+  <section class="cta-final dark" id="s11" data-index="11">
+    <div class="wrap">
+      <div class="kicker">11 — Empecemos</div>
+      <h2>Tu empresa ya tiene suficiente trabajo operativo.</h2>
+      <p>Lo que probablemente no tiene es un equipo dedicado a mejorar la forma en que trabaja. Empecemos por entender cómo funciona hoy tu operación y dónde está la mayor oportunidad de mejora.</p>
+      <div class="actions">
+        <a class="btn" href="https://calendar.app.google/C7ev6NytspscjWJu5" target="_blank" rel="noopener">Quiero un diagnóstico de mi operación <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="inner">
+    <div class="wordmark">LE<span>M</span>ON</div>
+    <div class="tagline">Área externa de Operaciones Digitales para PyMEs · www.lemon-lab.com.ar</div>
+  </div>
+</footer>
+
+<script>
+  // Spine active-index tracking
+  (function(){
+    var nums = document.querySelectorAll('.spine .num');
+    var sections = document.querySelectorAll('main section[data-index]');
+    if(!('IntersectionObserver' in window) || !nums.length) return;
+
+    var first = nums[0], last = nums[nums.length - 1];
+
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var idx = entry.target.getAttribute('data-index');
+          var num = parseInt(idx, 10);
+          if(num <= 6){
+            first.textContent = idx;
+            first.classList.add('active');
+            last.classList.remove('active');
+          } else {
+            last.textContent = idx;
+            last.classList.add('active');
+            first.classList.remove('active');
+          }
+        }
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+    sections.forEach(function(s){ obs.observe(s); });
+  })();
+</script>
+
+</body>
+</html>
